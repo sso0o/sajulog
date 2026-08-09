@@ -1,4 +1,4 @@
-export type Category = "천간" | "지지" | "오행" | "갑자";
+export type Category = "오행" | "천간" | "지지" | "갑자";
 export type Element = "목" | "화" | "토" | "금" | "수";
 export type YinYang = "음" | "양";
 
