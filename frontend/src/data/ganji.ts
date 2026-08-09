@@ -1,4 +1,4 @@
-import type {SajuTerm} from "../types/saju.ts";
+import type {GanjiTerm} from "../types/saju.ts";
 import { STEMS } from "./stems";
 import { BRANCHES } from "./branches";
 
@@ -10,8 +10,8 @@ function branchCode(branchId: string): string {
     return branchId.replace("jiji-", "");
 }
 
-function generateGanji(): SajuTerm[] {
-    const result: SajuTerm[] = [];
+function generateGanji(): GanjiTerm[] {
+    const result: GanjiTerm[] = [];
     for (let i = 0; i < 60; i++) {
         const stem = STEMS[i % 10];
         const branch = BRANCHES[i % 12];
@@ -24,11 +24,10 @@ function generateGanji(): SajuTerm[] {
             hangul,
             element: stem.element,
             yinYang: stem.yinYang,
-            description: `${hangul}(${hanja})는 육십갑자의 ${i + 1}번째 간지로, 천간 ${stem.hangul}(${stem.hanja})과 지지 ${branch.hangul}(${branch.hanja})이 결합한 조합이다. 오행 표기는 천간 ${stem.hangul}(${stem.element})을 따른다.`,
             related: [stem.id, branch.id],
         });
     }
     return result;
 }
 
-export const GANJI: SajuTerm[] = generateGanji();
+export const GANJI: GanjiTerm[] = generateGanji();

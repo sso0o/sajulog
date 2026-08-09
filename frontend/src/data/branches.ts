@@ -1,6 +1,6 @@
-import type {SajuTerm} from "../types/saju.ts";
+import type {BranchTerm} from "../types/saju.ts";
 
-export const BRANCHES: SajuTerm[] = [
+export const BRANCHES: BranchTerm[] = [
     {
         id: "jiji-ja",
         category: "지지",
@@ -8,8 +8,9 @@ export const BRANCHES: SajuTerm[] = [
         hangul: "자",
         element: "수",
         yinYang: "양",
-        description:
-            "자(子)는 십이지지의 첫 번째로, 오행 중 양수(陽水)에 해당하며 띠 동물은 쥐다. 한밤중의 시작을 상징하며, 지혜와 기민함을 의미한다.",
+        zodiacAnimal: "쥐",
+        symbol: "한밤중의 시작",
+        keywords: ["지혜", "기민함"],
         related: ["ohaeng-su"],
     },
     {
@@ -19,8 +20,9 @@ export const BRANCHES: SajuTerm[] = [
         hangul: "축",
         element: "토",
         yinYang: "음",
-        description:
-            "축(丑)은 십이지지의 두 번째로, 오행 중 음토(陰土)에 해당하며 띠 동물은 소다. 겨울 끝자락의 인내를 상징하며, 근면함과 우직함을 의미한다.",
+        zodiacAnimal: "소",
+        symbol: "겨울 끝자락의 인내",
+        keywords: ["근면함", "우직함"],
         related: ["ohaeng-to"],
     },
     {
@@ -30,8 +32,9 @@ export const BRANCHES: SajuTerm[] = [
         hangul: "인",
         element: "목",
         yinYang: "양",
-        description:
-            "인(寅)은 십이지지의 세 번째로, 오행 중 양목(陽木)에 해당하며 띠 동물은 호랑이다. 새싹이 힘차게 돋아나는 이른 봄을 상징하며, 추진력과 용맹함을 의미한다.",
+        zodiacAnimal: "호랑이",
+        symbol: "새싹이 힘차게 돋아나는 이른 봄",
+        keywords: ["추진력", "용맹함"],
         related: ["ohaeng-mok"],
     },
     {
@@ -41,8 +44,9 @@ export const BRANCHES: SajuTerm[] = [
         hangul: "묘",
         element: "목",
         yinYang: "음",
-        description:
-            "묘(卯)는 십이지지의 네 번째로, 오행 중 음목(陰木)에 해당하며 띠 동물은 토끼다. 화초가 무성해지는 한봄을 상징하며, 유연함과 섬세함을 의미한다.",
+        zodiacAnimal: "토끼",
+        symbol: "화초가 무성해지는 한봄",
+        keywords: ["유연함", "섬세함"],
         related: ["ohaeng-mok"],
     },
     {
@@ -52,8 +56,9 @@ export const BRANCHES: SajuTerm[] = [
         hangul: "진",
         element: "토",
         yinYang: "양",
-        description:
-            "진(辰)은 십이지지의 다섯 번째로, 오행 중 양토(陽土)에 해당하며 띠 동물은 용이다. 봄에서 여름으로 넘어가는 변화의 기운을 상징하며, 역동성과 포부를 의미한다.",
+        zodiacAnimal: "용",
+        symbol: "봄에서 여름으로 넘어가는 변화의 기운",
+        keywords: ["역동성", "포부"],
         related: ["ohaeng-to"],
     },
     {
@@ -63,8 +68,9 @@ export const BRANCHES: SajuTerm[] = [
         hangul: "사",
         element: "화",
         yinYang: "음",
-        description:
-            "사(巳)는 십이지지의 여섯 번째로, 오행 중 음화(陰火)에 해당하며 띠 동물은 뱀이다. 초여름의 무르익은 기운을 상징하며, 통찰력과 치밀함을 의미한다.",
+        zodiacAnimal: "뱀",
+        symbol: "초여름의 무르익은 기운",
+        keywords: ["통찰력", "치밀함"],
         related: ["ohaeng-hwa"],
     },
     {
@@ -74,8 +80,9 @@ export const BRANCHES: SajuTerm[] = [
         hangul: "오",
         element: "화",
         yinYang: "양",
-        description:
-            "오(午)는 십이지지의 일곱 번째로, 오행 중 양화(陽火)에 해당하며 띠 동물은 말이다. 한여름 태양이 가장 높이 뜬 때를 상징하며, 열정과 활동성을 의미한다.",
+        zodiacAnimal: "말",
+        symbol: "한여름 태양이 가장 높이 뜬 때",
+        keywords: ["열정", "활동성"],
         related: ["ohaeng-hwa"],
     },
     {
@@ -85,8 +92,9 @@ export const BRANCHES: SajuTerm[] = [
         hangul: "미",
         element: "토",
         yinYang: "음",
-        description:
-            "미(未)는 십이지지의 여덟 번째로, 오행 중 음토(陰土)에 해당하며 띠 동물은 양이다. 여름에서 가을로 넘어가는 무르익음을 상징하며, 온화함과 협동심을 의미한다.",
+        zodiacAnimal: "양",
+        symbol: "여름에서 가을로 넘어가는 무르익음",
+        keywords: ["온화함", "협동심"],
         related: ["ohaeng-to"],
     },
     {
@@ -96,8 +104,9 @@ export const BRANCHES: SajuTerm[] = [
         hangul: "신",
         element: "금",
         yinYang: "양",
-        description:
-            "신(申)은 십이지지의 아홉 번째로, 오행 중 양금(陽金)에 해당하며 띠 동물은 원숭이다. 결실을 맺기 시작하는 초가을을 상징하며, 재치와 응용력을 의미한다.",
+        zodiacAnimal: "원숭이",
+        symbol: "결실을 맺기 시작하는 초가을",
+        keywords: ["재치", "응용력"],
         related: ["ohaeng-geum"],
     },
     {
@@ -107,8 +116,9 @@ export const BRANCHES: SajuTerm[] = [
         hangul: "유",
         element: "금",
         yinYang: "음",
-        description:
-            "유(酉)는 십이지지의 열 번째로, 오행 중 음금(陰金)에 해당하며 띠 동물은 닭이다. 결실이 완성되는 한가을을 상징하며, 정확함과 꼼꼼함을 의미한다.",
+        zodiacAnimal: "닭",
+        symbol: "결실이 완성되는 한가을",
+        keywords: ["정확함", "꼼꼼함"],
         related: ["ohaeng-geum"],
     },
     {
@@ -118,8 +128,9 @@ export const BRANCHES: SajuTerm[] = [
         hangul: "술",
         element: "토",
         yinYang: "양",
-        description:
-            "술(戌)은 십이지지의 열한 번째로, 오행 중 양토(陽土)에 해당하며 띠 동물은 개다. 가을걷이가 끝나가는 늦가을을 상징하며, 충직함과 책임감을 의미한다.",
+        zodiacAnimal: "개",
+        symbol: "가을걷이가 끝나가는 늦가을",
+        keywords: ["충직함", "책임감"],
         related: ["ohaeng-to"],
     },
     {
@@ -129,8 +140,9 @@ export const BRANCHES: SajuTerm[] = [
         hangul: "해",
         element: "수",
         yinYang: "음",
-        description:
-            "해(亥)는 십이지지의 열두 번째로, 오행 중 음수(陰水)에 해당하며 띠 동물은 돼지다. 한 해를 마무리하고 다음을 준비하는 초겨울을 상징하며, 성실함과 포용력을 의미한다.",
+        zodiacAnimal: "돼지",
+        symbol: "한 해를 마무리하고 다음을 준비하는 초겨울",
+        keywords: ["성실함", "포용력"],
         related: ["ohaeng-su"],
     },
 ];
