@@ -1,7 +1,9 @@
 // src/components/dictionary/TermList.tsx
+import { Fragment } from "react";
+import List from "@mui/material/List";
+import ListItemButton from "@mui/material/ListItemButton";
+import Divider from "@mui/material/Divider";
 import Box from "@mui/material/Box";
-import Card from "@mui/material/Card";
-import CardActionArea from "@mui/material/CardActionArea";
 import Typography from "@mui/material/Typography";
 import { ELEMENT_COLORS } from "../../theme";
 import type { SajuTerm } from "../../types/saju";
@@ -12,21 +14,48 @@ interface Props {
 }
 
 export function TermList({ terms, onSelect }: Props) {
+    if (terms.length === 0) {
+        return (
+            <Typography variant="body2" color="text.disabled" sx={{ py: 16, textAlign: "center" }}>
+                검색 결과가 없습니다.
+            </Typography>
+        );
+    }
     return (
-        <Box sx={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(96px, 1fr))", gap: 2 }}>
-            {terms.map((term) => (
-                <Card
-                    key={term.id}
-                    sx={{ borderLeft: term.element ? `4px solid ${ELEMENT_COLORS[term.element]}` : undefined }}
-                >
-                    <CardActionArea onClick={() => onSelect(term.id)} sx={{ p: 2, textAlign: "center" }}>
-                        <Typography variant="h3">{term.hanja}</Typography>
-                        <Typography variant="body2" color="text.secondary">
-                            {term.hangul}
-                        </Typography>
-                    </CardActionArea>
-                </Card>
+        <List disablePadding>
+            {terms.map((term, index) => (
+                <Fragment key={term.id}>
+                    <ListItemButton onClick={() => onSelect(term.id)} sx={{ gap: 3, px: 0, py: 2 }}>
+                        <Box
+                            sx={{
+                                width: 4,
+                                alignSelf: "stretch",
+                                borderRadius: 1,
+                                flexShrink: 0,
+                                backgroundColor: term.element ? ELEMENT_COLORS[term.element] : "transparent",
+                            }}
+                        />
+                        <Box sx={{ minWidth: 0 }}>
+                            <Typography variant="body2" sx={{ fontWeight: "bold" }}>
+                                {term.hanja} {term.hangul}
+                            </Typography>
+                            <Typography
+                                variant="caption"
+                                color="text.secondary"
+                                sx={{
+                                    display: "-webkit-box",
+                                    WebkitLineClamp: 2,
+                                    WebkitBoxOrient: "vertical",
+                                    overflow: "hidden",
+                                }}
+                            >
+                                {term.description}
+                            </Typography>
+                        </Box>
+                    </ListItemButton>
+                    {index < terms.length - 1 && <Divider />}
+                </Fragment>
             ))}
-        </Box>
+        </List>
     );
 }
