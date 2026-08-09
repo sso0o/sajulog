@@ -8,7 +8,7 @@
 - 컴포넌트는 화살표 함수 상수가 아니라 `export function ComponentName()` 선언식을 씁니다.
 - Props 타입은 `interface Props { ... }`로 선언합니다 (컴포넌트명을 접두사로 붙이지 않습니다).
 - 타입 전용 import는 `import type { ... }`로 명시합니다 (`tsconfig.app.json`의 `verbatimModuleSyntax`와 일치).
-- 모든 파일 최상단에 `// src/경로/파일명.tsx` 형태의 헤더 주석을 답니다. 예외: `types/saju.ts`(순수 타입 파일), `main.tsx`(엔트리포인트).
+- 모든 파일 최상단에 `// src/경로/파일명.tsx` 형태의 헤더 주석을 답니다. 예외: `main.tsx`(엔트리포인트).
 - named export가 기본입니다. `default export`는 `main.tsx`가 요구하는 진입점(`App.tsx`)에만 씁니다.
 
 ## 폴더 역할

@@ -10,7 +10,9 @@ const FIXTURE: SajuTerm[] = [
         hangul: "갑",
         element: "목",
         yinYang: "양",
-        description: "d1",
+        direction: "동쪽",
+        symbol: "s1",
+        keywords: [],
         related: [],
     },
     {
@@ -20,7 +22,10 @@ const FIXTURE: SajuTerm[] = [
         hangul: "자",
         element: "수",
         yinYang: "양",
-        description: "d2",
+        zodiacAnimal: "쥐",
+        time: "23:00~01:00",
+        symbol: "s2",
+        keywords: [],
         related: [],
     },
     {
@@ -30,8 +35,7 @@ const FIXTURE: SajuTerm[] = [
         hangul: "갑자",
         element: "목",
         yinYang: "양",
-        description: "d3",
-        related: [],
+        related: ["cheongan-gap", "jiji-ja"],
     },
 ];
 

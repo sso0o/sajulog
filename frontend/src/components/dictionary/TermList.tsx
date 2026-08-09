@@ -7,6 +7,8 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { ELEMENT_COLORS } from "../../theme";
 import type { SajuTerm } from "../../types/saju";
+import { getTermById } from "../../data/terms";
+import { getPreviewText } from "../../lib/shared/termPreview";
 
 interface Props {
     terms: SajuTerm[];
@@ -32,7 +34,8 @@ export function TermList({ terms, onSelect }: Props) {
                                 alignSelf: "stretch",
                                 borderRadius: 1,
                                 flexShrink: 0,
-                                backgroundColor: term.element ? ELEMENT_COLORS[term.element] : "transparent",
+                                backgroundColor:
+                                    term.category === "오행" ? "transparent" : ELEMENT_COLORS[term.element],
                             }}
                         />
                         <Box sx={{ minWidth: 0 }}>
@@ -49,7 +52,7 @@ export function TermList({ terms, onSelect }: Props) {
                                     overflow: "hidden",
                                 }}
                             >
-                                {term.description}
+                                {getPreviewText(term, getTermById)}
                             </Typography>
                         </Box>
                     </ListItemButton>

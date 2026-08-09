@@ -7,7 +7,8 @@ import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogTitle from "@mui/material/DialogTitle";
 import Typography from "@mui/material/Typography";
-import { ALL_TERMS } from "../data/terms";
+import { ALL_TERMS, getTermById } from "../data/terms";
+import { getPreviewText } from "../lib/shared/termPreview";
 import { isLearned, toggleLearned } from "../lib/shared/progress";
 import { selectStudyCards } from "../lib/shared/study";
 import { FlashcardSetup } from "../components/flashcard/FlashcardSetup";
@@ -73,7 +74,7 @@ export function FlashcardPage() {
                             </Typography>
                             <FlashcardView
                                 front={`${session.terms[index].hanja} (${session.terms[index].hangul})`}
-                                back={session.terms[index].description}
+                                back={getPreviewText(session.terms[index], getTermById)}
                                 learned={isLearned(session.terms[index].id)}
                                 onToggleLearned={() => handleToggleLearned(session.terms[index].id)}
                             />

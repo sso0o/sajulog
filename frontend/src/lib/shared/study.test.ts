@@ -3,9 +3,43 @@ import { filterByLearned, selectStudyCards } from "./study";
 import type { SajuTerm } from "../../types/saju";
 
 const TERMS: SajuTerm[] = [
-    { id: "a", category: "천간", hanja: "甲", hangul: "갑", description: "d1", related: [] },
-    { id: "b", category: "천간", hanja: "乙", hangul: "을", description: "d2", related: [] },
-    { id: "c", category: "지지", hanja: "子", hangul: "자", description: "d3", related: [] },
+    {
+        id: "a",
+        category: "천간",
+        hanja: "甲",
+        hangul: "갑",
+        element: "목",
+        yinYang: "양",
+        direction: "동쪽",
+        symbol: "s1",
+        keywords: [],
+        related: [],
+    },
+    {
+        id: "b",
+        category: "천간",
+        hanja: "乙",
+        hangul: "을",
+        element: "목",
+        yinYang: "음",
+        direction: "동쪽",
+        symbol: "s2",
+        keywords: [],
+        related: [],
+    },
+    {
+        id: "c",
+        category: "지지",
+        hanja: "子",
+        hangul: "자",
+        element: "수",
+        yinYang: "양",
+        zodiacAnimal: "쥐",
+        time: "23:00~01:00",
+        symbol: "s3",
+        keywords: [],
+        related: [],
+    },
 ];
 
 describe("filterByLearned", () => {
