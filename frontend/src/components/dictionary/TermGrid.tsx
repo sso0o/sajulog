@@ -3,8 +3,8 @@ import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardActionArea from "@mui/material/CardActionArea";
 import Typography from "@mui/material/Typography";
-import { ELEMENT_COLORS } from "../../theme";
-import type { Element, SajuTerm } from "../../types/saju";
+import { elementColor } from "../../theme";
+import type { Element, SajuTerm, YinYang } from "../../types/saju";
 
 interface Props {
     terms: SajuTerm[];
@@ -13,6 +13,10 @@ interface Props {
 
 function elementOf(term: SajuTerm): Element {
     return term.category === "오행" ? term.hangul as Element : term.element;
+}
+
+function yinYangOf(term: SajuTerm): YinYang | undefined {
+    return term.category === "오행" ? undefined : term.yinYang;
 }
 
 export function TermGrid({ terms, onSelect }: Props) {
@@ -29,7 +33,7 @@ export function TermGrid({ terms, onSelect }: Props) {
                 <Card
                     key={term.id}
                     sx={{
-                        borderLeft: `4px solid ${ELEMENT_COLORS[elementOf(term)]}`,
+                        borderLeft: `4px solid ${elementColor(elementOf(term), yinYangOf(term))}`,
                     }}
                 >
                     <CardActionArea onClick={() => onSelect(term.id)} sx={{ p: 2, textAlign: "center" }}>

@@ -6,7 +6,7 @@ import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import Chip from "@mui/material/Chip";
 import Stack from "@mui/material/Stack";
-import { ELEMENT_COLORS } from "../../theme";
+import { elementColor } from "../../theme";
 import { ELEMENTS } from "../../data/elements";
 import { getTermById } from "../../data/terms";
 import { formatGenerates, formatOvercomeBy } from "../../lib/shared/elementRelations";
@@ -55,12 +55,14 @@ export function TermDetail({ term, onClose }: Props) {
                         <Chip
                             label={`${term.yinYang}${term.element}`}
                             size="small"
-                            sx={{ mt: 2, backgroundColor: ELEMENT_COLORS[term.element], color: "#fff" }}
+                            sx={{ mt: 2, backgroundColor: elementColor(term.element, term.yinYang), color: "#fff" }}
                         />
                         <Typography variant="body1" sx={{ mt: 2 }}>
                             {term.symbol}
                         </Typography>
+                        {term.category === "천간" && <DetailRow label="방위" value={term.direction} />}
                         {term.category === "지지" && <DetailRow label="띠 동물" value={term.zodiacAnimal} />}
+                        {term.category === "지지" && <DetailRow label="시간" value={term.time} />}
                         <Stack direction="row" spacing={1} sx={{ mt: 2, flexWrap: "wrap", rowGap: 1 }}>
                             {term.keywords.map((keyword) => (
                                 <Chip key={keyword} label={keyword} size="small" variant="outlined" />
@@ -74,7 +76,7 @@ export function TermDetail({ term, onClose }: Props) {
                         <Chip
                             label={`${term.yinYang}${term.element}`}
                             size="small"
-                            sx={{ mt: 2, backgroundColor: ELEMENT_COLORS[term.element], color: "#fff" }}
+                            sx={{ mt: 2, backgroundColor: elementColor(term.element, term.yinYang), color: "#fff" }}
                         />
                         <Typography variant="body1" sx={{ mt: 2 }}>
                             천간 {relatedTerms[0]?.hangul}({relatedTerms[0]?.hanja}) + 지지 {relatedTerms[1]?.hangul}(

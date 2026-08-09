@@ -1,6 +1,6 @@
 // src/theme.ts
-import { createTheme } from '@mui/material'
-import type { Element } from './types/saju'
+import { createTheme, lighten } from '@mui/material/styles'
+import type { Element, YinYang } from './types/saju'
 
 export const theme = createTheme({
     palette: {
@@ -149,4 +149,12 @@ export const ELEMENT_COLORS: Record<Element, string> = {
     토: '#F9A825',
     금: '#9E9E9E',
     수: '#1A237E',
+}
+
+const YIN_LIGHTEN_AMOUNT = 0.5
+
+// 양은 오행 고유색을 그대로, 음은 연하게 표시한다. yinYang이 없는 오행 카드는 고유색을 그대로 쓴다.
+export function elementColor(element: Element, yinYang?: YinYang): string {
+    const base = ELEMENT_COLORS[element]
+    return yinYang === '음' ? lighten(base, YIN_LIGHTEN_AMOUNT) : base
 }

@@ -22,6 +22,7 @@ export interface StemTerm extends TermBase {
     category: "천간";
     element: Element;
     yinYang: YinYang;
+    direction: string;
     symbol: string;
     keywords: string[];
 }
@@ -31,6 +32,7 @@ export interface BranchTerm extends TermBase {
     element: Element;
     yinYang: YinYang;
     zodiacAnimal: string;
+    time: string;
     symbol: string;
     keywords: string[];
 }
