@@ -1,0 +1,32 @@
+// src/components/dictionary/TermList.tsx
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import CardActionArea from "@mui/material/CardActionArea";
+import Typography from "@mui/material/Typography";
+import { ELEMENT_COLORS } from "../../theme";
+import type { SajuTerm } from "../../types/saju";
+
+interface Props {
+    terms: SajuTerm[];
+    onSelect: (id: string) => void;
+}
+
+export function TermList({ terms, onSelect }: Props) {
+    return (
+        <Box sx={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(96px, 1fr))", gap: 2 }}>
+            {terms.map((term) => (
+                <Card
+                    key={term.id}
+                    sx={{ borderLeft: term.element ? `4px solid ${ELEMENT_COLORS[term.element]}` : undefined }}
+                >
+                    <CardActionArea onClick={() => onSelect(term.id)} sx={{ p: 2, textAlign: "center" }}>
+                        <Typography variant="h3">{term.hanja}</Typography>
+                        <Typography variant="body2" color="text.secondary">
+                            {term.hangul}
+                        </Typography>
+                    </CardActionArea>
+                </Card>
+            ))}
+        </Box>
+    );
+}
