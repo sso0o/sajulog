@@ -1,10 +1,10 @@
 import type { SajuTerm } from "../types/saju.ts";
+import { ELEMENTS } from "./elements";
 import { STEMS } from "./stems";
 import { BRANCHES } from "./branches";
-import { ELEMENTS } from "./elements";
 import { GANJI } from "./ganji";
 
-export const ALL_TERMS: SajuTerm[] = [...STEMS, ...BRANCHES, ...ELEMENTS, ...GANJI];
+export const ALL_TERMS: SajuTerm[] = [...ELEMENTS, ...STEMS, ...BRANCHES, ...GANJI];
 
 const TERMS_BY_ID: Record<string, SajuTerm> = Object.fromEntries(
     ALL_TERMS.map((term) => [term.id, term])

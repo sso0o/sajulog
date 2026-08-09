@@ -28,13 +28,19 @@ export function App() {
                 <Routes>
                     <Route path="/" element={<Navigate to="/dictionary" replace />} />
                     <Route path="/dictionary" element={<DictionaryPage />} />
-                    <Route path="/flashcard" element={<FlashcardPage />} />
+                    <Route path="/flashcard/*" element={<FlashcardPage />} />
                 </Routes>
             </Box>
             <Paper sx={{ position: "fixed", bottom: 0, left: 0, right: 0 }} elevation={3}>
                 <BottomNavigation
                     value={activeTab(location.pathname)}
-                    onChange={(_, path: string) => navigate(path)}
+                    onChange={(_, path: string) => {
+                        if (path === "/flashcard") {
+                            navigate("/flashcard/setup");
+                            return;
+                        }
+                        navigate(path);
+                    }}
                     showLabels
                 >
                     {TABS.map((tab) => (
