@@ -1,0 +1,5 @@
+{
+  "appId": "com.sajulog.app",
+  "appName": "사주로그",
+  "webDir": "../frontend/dist-mobile"
+}

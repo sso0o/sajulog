@@ -10,7 +10,7 @@ interface Props {
     onChange: (value: CategoryFilter) => void;
 }
 
-const OPTIONS: CategoryFilter[] = ["전체", "천간", "지지", "오행", "갑자"];
+const OPTIONS: CategoryFilter[] = ["전체", "오행", "천간", "지지", "갑자"];
 
 export function FilterTabs({ value, onChange }: Props) {
     return (
