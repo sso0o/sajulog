@@ -4,11 +4,15 @@ import Card from "@mui/material/Card";
 import CardActionArea from "@mui/material/CardActionArea";
 import Typography from "@mui/material/Typography";
 import { ELEMENT_COLORS } from "../../theme";
-import type { SajuTerm } from "../../types/saju";
+import type { Element, SajuTerm } from "../../types/saju";
 
 interface Props {
     terms: SajuTerm[];
     onSelect: (id: string) => void;
+}
+
+function elementOf(term: SajuTerm): Element {
+    return term.category === "오행" ? term.hangul as Element : term.element;
 }
 
 export function TermGrid({ terms, onSelect }: Props) {
@@ -25,7 +29,7 @@ export function TermGrid({ terms, onSelect }: Props) {
                 <Card
                     key={term.id}
                     sx={{
-                        borderLeft: term.category === "오행" ? undefined : `4px solid ${ELEMENT_COLORS[term.element]}`,
+                        borderLeft: `4px solid ${ELEMENT_COLORS[elementOf(term)]}`,
                     }}
                 >
                     <CardActionArea onClick={() => onSelect(term.id)} sx={{ p: 2, textAlign: "center" }}>
